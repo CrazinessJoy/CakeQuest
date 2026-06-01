@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b5qvb2xytf08f"]
+
+[ext_resource type="Texture2D" uid="uid://bbg3jd1c664pe" path="res://ground.png" id="1_yh8r4"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t7tip"]
+texture = ExtResource("1_yh8r4")
+texture_region_size = Vector2i(12, 12)
+0:0/0 = 0
+0:0/0/terrain_set = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_tv015"]
+tile_size = Vector2i(64, 64)
+terrain_set_0/mode = 0
+sources/2 = SubResource("TileSetAtlasSource_t7tip")
+
+[node name="ground" type="TileMapLayer" unique_id=586133557]
+tile_set = SubResource("TileSet_tv015")
