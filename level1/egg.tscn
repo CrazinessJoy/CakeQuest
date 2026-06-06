@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dx4wsgiipiuhc"]
+
+[ext_resource type="Texture2D" uid="uid://xunhyxxpp4vi" path="res://level1/egg.png" id="1_6upkn"]
+[ext_resource type="Script" uid="uid://cpkqwiosnv0f4" path="res://level1/egg.gd" id="1_60cwx"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xxn75"]
+radius = 12.0
+height = 28.0
+
+[node name="Egg" type="Area2D" unique_id=1578131650]
+script = ExtResource("1_60cwx")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1000277814]
+shape = SubResource("CapsuleShape2D_xxn75")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1467958047]
+texture = ExtResource("1_6upkn")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

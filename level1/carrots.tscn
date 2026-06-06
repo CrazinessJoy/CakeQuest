@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bmtayxm7fbg5e"]
+
+[ext_resource type="Script" uid="uid://befgh85wcij5q" path="res://interactable.gd" id="1_2t053"]
+[ext_resource type="Script" uid="uid://dtxwmrll8esqw" path="res://level1/carrots.gd" id="1_mj388"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sx3jx"]
+size = Vector2(249.5, 127)
+
+[node name="Carrots" type="Node2D" unique_id=1849451453]
+script = ExtResource("1_mj388")
+
+[node name="Interactable" type="Area2D" parent="." unique_id=193415885]
+collision_layer = 2
+script = ExtResource("1_2t053")
+
+[node name="Carrots" type="CollisionShape2D" parent="Interactable" unique_id=1611072452]
+position = Vector2(304, -87)
+shape = SubResource("RectangleShape2D_sx3jx")
+
+[connection signal="area_shape_entered" from="Interactable" to="Interactable" method="_on_area_shape_entered"]

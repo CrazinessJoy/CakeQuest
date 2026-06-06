@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://gvhuejjuae3d"]
+
+[ext_resource type="Texture2D" uid="uid://c2h7scetn3tym" path="res://level1/sugar.png" id="1_pfnow"]
+[ext_resource type="Script" uid="uid://tv1how25ene7" path="res://level1/sugar.gd" id="1_xng1b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pfnow"]
+size = Vector2(24, 24)
+
+[node name="Sugar" type="Area2D" unique_id=799691647]
+script = ExtResource("1_xng1b")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=867375917]
+shape = SubResource("RectangleShape2D_pfnow")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=128596607]
+texture = ExtResource("1_pfnow")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

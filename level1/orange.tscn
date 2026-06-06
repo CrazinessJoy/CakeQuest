@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dkgwgf2lvjvrv"]
+
+[ext_resource type="Script" uid="uid://befgh85wcij5q" path="res://interactable.gd" id="1_2bcly"]
+[ext_resource type="Script" uid="uid://cq21tmi12jp7n" path="res://level1/orange.gd" id="1_ky6ma"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sx3jx"]
+radius = 66.0
+height = 246.0
+
+[node name="Orange" type="Node2D" unique_id=671213708]
+script = ExtResource("1_ky6ma")
+
+[node name="Interactable" type="Area2D" parent="." unique_id=193415885]
+collision_layer = 2
+script = ExtResource("1_2bcly")
+
+[node name="Orange" type="CollisionShape2D" parent="Interactable" unique_id=1784892258]
+position = Vector2(977, 122)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_sx3jx")
+
+[connection signal="area_shape_entered" from="Interactable" to="Interactable" method="_on_area_shape_entered"]

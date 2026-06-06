@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://f50gygforwb0"]
+
+[ext_resource type="Script" uid="uid://befgh85wcij5q" path="res://interactable.gd" id="1_clodr"]
+[ext_resource type="Script" uid="uid://mxxtixujqtdj" path="res://level1/fishcan.gd" id="1_nbgo7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r8eyt"]
+radius = 119.01681
+
+[node name="Fishcan" type="Node2D" unique_id=597390685]
+script = ExtResource("1_nbgo7")
+
+[node name="Interactable" type="Area2D" parent="." unique_id=193415885]
+collision_layer = 2
+script = ExtResource("1_clodr")
+
+[node name="Fishcan" type="CollisionShape2D" parent="Interactable" unique_id=1982899243]
+position = Vector2(529, 565)
+shape = SubResource("CircleShape2D_r8eyt")
+
+[connection signal="area_shape_entered" from="Interactable" to="Interactable" method="_on_area_shape_entered"]

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cc7x0btnpi3vo"]
+
+[ext_resource type="Script" uid="uid://cj638k14sumii" path="res://level1/level_HUD.gd" id="1_tx6ds"]
+[ext_resource type="FontFile" uid="uid://dxxdvh17unal" path="res://Ithaca-LVB75.ttf" id="2_dn5wn"]
+
+[node name="LevelHUD" type="CanvasLayer" unique_id=47231048]
+script = ExtResource("1_tx6ds")
+
+[node name="Message" type="Label" parent="." unique_id=127587783]
+offset_right = 671.0
+offset_bottom = 270.0
+theme_override_colors/font_color = Color(0.8745098, 0.22745098, 0.38039216, 1)
+theme_override_fonts/font = ExtResource("2_dn5wn")
+theme_override_font_sizes/font_size = 64
+autowrap_mode = 2
+
+[node name="Items" type="Label" parent="." unique_id=1004002863]
+offset_right = 200.0
+offset_bottom = 45.0
+theme_override_font_sizes/font_size = 32
+autowrap_mode = 2

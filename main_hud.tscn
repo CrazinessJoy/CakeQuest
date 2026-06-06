@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bxk4tusb54y0s"]
+
+[ext_resource type="Script" uid="uid://cmahvsx3t0kb6" path="res://main_HUD.gd" id="1_0d230"]
+[ext_resource type="Texture2D" uid="uid://cq5prfbwak6r7" path="res://main_screen.png" id="2_d7oqy"]
+
+[node name="MainHUD" type="CanvasLayer" unique_id=2145264044]
+script = ExtResource("1_0d230")
+
+[node name="Screen" type="TextureRect" parent="." unique_id=429787484]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_d7oqy")
+
+[node name="MessageTimer" type="Timer" parent="." unique_id=750074016]
+wait_time = 1.5
+one_shot = true
+
+[node name="StartButton" type="Button" parent="." unique_id=1259256132]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -124.0
+offset_top = -250.0
+offset_right = 76.0
+offset_bottom = -150.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(4, 0)
+theme_override_font_sizes/font_size = 49
+text = "Start!"
+
+[node name="Message" type="Label" parent="." unique_id=915397564]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -176.0
+offset_top = -44.0
+offset_right = 176.0
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(22, 50)
+theme_override_font_sizes/font_size = 64
+
+[connection signal="timeout" from="MessageTimer" to="." method="_on_message_timer_timeout"]
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]

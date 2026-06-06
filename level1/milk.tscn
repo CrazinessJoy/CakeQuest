@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bmd2bf36dic2d"]
+
+[ext_resource type="Script" uid="uid://bjmetie0gabfl" path="res://level1/milk.gd" id="1_fst1a"]
+[ext_resource type="Texture2D" uid="uid://d27rv7weap2jf" path="res://level1/milk.png" id="1_jsvp8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fst1a"]
+size = Vector2(24, 46)
+
+[node name="Milk" type="Area2D" unique_id=98486186]
+script = ExtResource("1_fst1a")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1418991429]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_fst1a")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1392325151]
+texture = ExtResource("1_jsvp8")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered_"]

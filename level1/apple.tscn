@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://24tbbm02lxl2"]
+
+[ext_resource type="Script" uid="uid://cglhveu4f5tqn" path="res://level1/apple.gd" id="1_ci0dc"]
+[ext_resource type="Script" uid="uid://befgh85wcij5q" path="res://interactable.gd" id="1_wxve2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sx3jx"]
+radius = 84.0238
+
+[node name="Apple" type="Node2D" unique_id=623627262]
+script = ExtResource("1_ci0dc")
+
+[node name="Interactable" type="Area2D" parent="." unique_id=193415885]
+collision_layer = 2
+script = ExtResource("1_wxve2")
+interact_name = "interact apple"
+
+[node name="Apple" type="CollisionShape2D" parent="Interactable" unique_id=600510341]
+position = Vector2(804, 116)
+shape = SubResource("CircleShape2D_sx3jx")
+
+[connection signal="area_shape_entered" from="Interactable" to="Interactable" method="_on_area_shape_entered"]

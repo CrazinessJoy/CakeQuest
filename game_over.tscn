@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dmhnj2o85xrot"]
+
+[ext_resource type="Script" uid="uid://drdij5xtl2wis" path="res://game_over.gd" id="1_ccer4"]
+[ext_resource type="Texture2D" uid="uid://faj4rsvib7t4" path="res://level1/level1end.png" id="1_yxx3c"]
+[ext_resource type="FontFile" uid="uid://dxxdvh17unal" path="res://Ithaca-LVB75.ttf" id="2_ccer4"]
+
+[node name="Game_Over" type="CanvasLayer" unique_id=1555898936]
+script = ExtResource("1_ccer4")
+
+[node name="EndScreen" type="TextureRect" parent="." unique_id=126472807]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("1_yxx3c")
+
+[node name="Button" type="Button" parent="." unique_id=1014480236]
+offset_left = 23.0
+offset_top = 433.0
+offset_right = 232.0
+offset_bottom = 533.0
+theme_override_font_sizes/font_size = 45
+text = "Play Again!"
+
+[node name="Message" type="Label" parent="." unique_id=1404331596]
+offset_right = 671.0
+offset_bottom = 270.0
+theme_override_colors/font_color = Color(0.8745098, 0.22745098, 0.38039216, 1)
+theme_override_fonts/font = ExtResource("2_ccer4")
+theme_override_font_sizes/font_size = 64
+text = "Game over! Play again?"
+autowrap_mode = 2
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

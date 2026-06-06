@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://dcudqbiun7e1j"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hevts"]
+radius = 30.0
+height = 84.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_esv77"]
+radius = 17.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_esv77"]
+size = Vector2(29, 23)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hevts"]
+size = Vector2(84.30278, 83.614624)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2wq6b"]
+size = Vector2(83.772995, 83.50197)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hevts"]
+radius = 45.17743
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2wq6b"]
+radius = 45.044422
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sx3jx"]
+size = Vector2(84.816986, 83.88845)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u37xi"]
+size = Vector2(118, 110)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e6k5p"]
+radius = 4.116617
+height = 34.055946
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e6k5p"]
+size = Vector2(174, 66)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_vw4lr"]
+points = PackedVector2Array(84.94138, -24.040833, 85.52691, -21.098526, -87, -48, -86.82957, -52.054077, -71.13727, -55.176884, -28.583664, -51.409866, 13.769878, -43.524597, 56.51377, -33.677788)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u37xi"]
+radius = 56.0
+
+[node name="ItemsCollisions" type="StaticBody2D" unique_id=1131290351]
+
+[node name="Egg2" type="CollisionShape2D" parent="." unique_id=1304785454]
+position = Vector2(90, -170)
+shape = SubResource("CapsuleShape2D_hevts")
+
+[node name="Egg1" type="CollisionShape2D" parent="." unique_id=449430739]
+position = Vector2(131, -159)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_hevts")
+
+[node name="Blue_magnet" type="CollisionShape2D" parent="." unique_id=1244681144]
+position = Vector2(180, 291.5)
+shape = SubResource("CircleShape2D_esv77")
+one_way_collision = true
+
+[node name="Heart_magnet" type="CollisionShape2D" parent="." unique_id=1908126847]
+position = Vector2(337.5, 435)
+shape = SubResource("RectangleShape2D_esv77")
+one_way_collision = true
+
+[node name="Y_magnet" type="CollisionShape2D" parent="." unique_id=82858443]
+position = Vector2(107.82155, 225.92041)
+rotation = 0.40142572
+shape = SubResource("RectangleShape2D_hevts")
+one_way_collision = true
+
+[node name="N_magnet" type="CollisionShape2D" parent="." unique_id=1711431132]
+position = Vector2(233.91261, 150.97208)
+rotation = -0.40142572
+shape = SubResource("RectangleShape2D_2wq6b")
+one_way_collision = true
+
+[node name="n_magnet" type="CollisionShape2D" parent="." unique_id=1773169730]
+position = Vector2(446, 109.5)
+shape = SubResource("CircleShape2D_hevts")
+one_way_collision = true
+
+[node name="u_magnet" type="CollisionShape2D" parent="." unique_id=1384217774]
+position = Vector2(321, 248)
+shape = SubResource("CircleShape2D_2wq6b")
+one_way_collision = true
+
+[node name="B_magnet" type="CollisionShape2D" parent="." unique_id=653672058]
+position = Vector2(431.75204, 350.7422)
+rotation = 0.40142572
+shape = SubResource("RectangleShape2D_sx3jx")
+one_way_collision = true
+
+[node name="Apple" type="CollisionShape2D" parent="." unique_id=1532797561]
+position = Vector2(810, 119)
+shape = SubResource("RectangleShape2D_u37xi")
+
+[node name="AppleStem" type="CollisionShape2D" parent="." unique_id=1946680605]
+position = Vector2(821, 61)
+rotation = 0.54105204
+shape = SubResource("CapsuleShape2D_e6k5p")
+
+[node name="Fishcan" type="CollisionShape2D" parent="." unique_id=1222233427]
+position = Vector2(528, 588)
+shape = SubResource("RectangleShape2D_e6k5p")
+
+[node name="FishcanLid" type="CollisionShape2D" parent="." unique_id=453796578]
+position = Vector2(528, 560)
+rotation = 0.1964365
+shape = SubResource("ConvexPolygonShape2D_vw4lr")
+one_way_collision = true
+
+[node name="Orange" type="CollisionShape2D" parent="." unique_id=1818768915]
+position = Vector2(912, 126)
+shape = SubResource("CircleShape2D_u37xi")

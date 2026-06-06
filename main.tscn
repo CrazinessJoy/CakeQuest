@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dtff7rk3xpjxv"]
+
+[ext_resource type="Script" uid="uid://du36wyjl11tni" path="res://main.gd" id="1_272bh"]
+[ext_resource type="PackedScene" uid="uid://bxk4tusb54y0s" path="res://main_hud.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://dmhnj2o85xrot" path="res://game_over.tscn" id="4_lquwl"]
+[ext_resource type="PackedScene" uid="uid://cvmitt0dh6pnj" path="res://level1/level_1.tscn" id="5_efxa6"]
+
+[node name="Main" type="Node" unique_id=406390665]
+process_mode = 3
+script = ExtResource("1_272bh")
+
+[node name="Level1" parent="." unique_id=462698413 instance=ExtResource("5_efxa6")]
+
+[node name="mainHUD" parent="." unique_id=2145264044 instance=ExtResource("4_1bvp3")]
+
+[node name="Game_Over" parent="." unique_id=1555898936 instance=ExtResource("4_lquwl")]
+
+[connection signal="level_end" from="Level1" to="." method="level1_end"]
+[connection signal="start_game" from="mainHUD" to="." method="new_game"]
+[connection signal="play_again" from="Game_Over" to="." method="_ready"]

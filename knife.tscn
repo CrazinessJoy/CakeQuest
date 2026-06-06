@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://csoepud4u3rs0"]
+
+[ext_resource type="Texture2D" uid="uid://p56fkcc1kuve" path="res://level1/knife.png" id="1_fvs1y"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_fw40p"]
+points = PackedVector2Array(-170, -90, 170, 81, 164, 67, -162, -94)
+
+[node name="knife" type="StaticBody2D" unique_id=975776170]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1032446908]
+shape = SubResource("ConvexPolygonShape2D_fw40p")
+one_way_collision = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1887353543]
+texture = ExtResource("1_fvs1y")

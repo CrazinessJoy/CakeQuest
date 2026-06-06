@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bvon3yxecwa8q"]
+
+[ext_resource type="Script" uid="uid://caxfoqtqkuxsr" path="res://interacting_component.gd" id="1_0w7yd"]
+[ext_resource type="Texture2D" uid="uid://8lxha2wiatak" path="res://Players/bunny_interact_icon.png" id="2_3rmx8"]
+[ext_resource type="Texture2D" uid="uid://bnl7fgratvp5" path="res://Players/ray_interact_icon.png" id="3_0cdkf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sil8h"]
+radius = 11.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0w7yd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_3rmx8")
+}],
+"loop": true,
+"name": &"bunny_interact",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_0cdkf")
+}],
+"loop": true,
+"name": &"ray_interact",
+"speed": 5.0
+}]
+
+[node name="InteractingComponent" type="Node2D" unique_id=885384583]
+script = ExtResource("1_0w7yd")
+
+[node name="InteractRange" type="Area2D" parent="." unique_id=1574492056]
+z_index = 10
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractRange" unique_id=1200428353]
+shape = SubResource("CircleShape2D_sil8h")
+
+[node name="InteractIcon" type="AnimatedSprite2D" parent="." unique_id=1959582394]
+position = Vector2(-4, -13)
+sprite_frames = SubResource("SpriteFrames_0w7yd")
+animation = &"ray_interact"
+
+[node name="InteractLabel" type="Label" parent="." unique_id=67811986]
+offset_left = -32.0
+offset_top = -36.0
+offset_right = 128.0
+offset_bottom = 19.0
+scale = Vector2(0.4, 0.4)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 2
+
+[node name="InteractTimer" type="Timer" parent="." unique_id=908159368]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="area_entered" from="InteractRange" to="." method="_on_interact_range_area_entered"]
+[connection signal="area_exited" from="InteractRange" to="." method="_on_interact_range_area_exited"]
