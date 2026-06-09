@@ -17,9 +17,10 @@ func _input(event):
 
 func _process(_delta: float): 
 	if current_interactions and can_interact:
-		if get_parent() == $Bunny:
-			$InteractIcon.animation = "bunny_interact"  # check which player it is to show the appropriate icon
-		elif get_parent() == $Ray:
+		# check which player it is to show the appropriate icon
+		if owner.name == "Bunny": # owner is used to check which instanced object created the current node
+			$InteractIcon.animation = "bunny_interact"  
+		elif owner.name == "Ray":
 			$InteractIcon.animation = "ray_interact"
 		else:
 			print("invalid character")

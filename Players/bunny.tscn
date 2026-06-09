@@ -72,7 +72,7 @@ shape = SubResource("CapsuleShape2D_3xxvh")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=679265124]
 zoom = Vector2(2.5, 2.5)
 limit_left = 0
-limit_top = -526
+limit_top = -864
 limit_right = 1152
 limit_bottom = 649
 drag_top_margin = 1.0
